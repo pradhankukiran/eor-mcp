@@ -1,0 +1,50 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Deel EOR Cost Calculator",
+    "description": "Retrieves employment cost breakdown for hiring employees through Deel's EOR service.",
+    "version": "v1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://YOUR_API_ENDPOINT_HERE"
+    }
+  ],
+  "paths": {
+    "/calculate_eor_cost": {
+      "post": {
+        "description": "Calculate the full employment cost breakdown for a specific country, salary, and currency",
+        "operationId": "CalculateEORCost",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "country": {
+                    "type": "string",
+                    "description": "The country for employment (e.g., Netherlands, Germany, United States)"
+                  },
+                  "salary": {
+                    "type": "number",
+                    "description": "The salary amount"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "description": "The currency code (e.g., EUR, USD, GBP)"
+                  }
+                },
+                "required": ["country", "salary", "currency"]
+              }
+            }
+          }
+        },
+        "deprecated": false
+      }
+    }
+  },
+  "components": {
+    "schemas": {}
+  }
+}
