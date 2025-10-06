@@ -12,6 +12,11 @@ class CostRequest(BaseModel):
     salary: float
     currency: str
 
+@app.get("/")
+async def root():
+    """Health check endpoint"""
+    return {"status": "ok", "message": "Deel EOR Cost Calculator API"}
+
 @app.post("/calculate_eor_cost")
 async def calculate_eor_cost(request: CostRequest):
     """
